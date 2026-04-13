@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQwenAcpMvpProvider } from "../../src/index.js";
+import { createQwenAcpMvpRuntime } from "../../src/runtime.js";
 
 test("returns retriable error when ACP becomes unresponsive", async () => {
-  const provider = createQwenAcpMvpProvider({
+  const provider = createQwenAcpMvpRuntime({
     cliPath: "node",
     cliArgs: ["scripts/mock-qwen-acp-unresponsive.mjs"],
     requestTimeoutMs: 150
@@ -25,4 +25,3 @@ test("returns retriable error when ACP becomes unresponsive", async () => {
 
   await provider.close();
 });
-

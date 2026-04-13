@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQwenAcpMvpProvider } from "../../src/index.js";
+import { createQwenAcpMvpRuntime } from "../../src/runtime.js";
 
 test("returns recoverable error when process crashes during active turn", async () => {
-  const provider = createQwenAcpMvpProvider({
+  const provider = createQwenAcpMvpRuntime({
     cliPath: "node",
     cliArgs: ["scripts/mock-qwen-acp-crash-active.mjs"],
     requestTimeoutMs: 200,
@@ -28,4 +28,3 @@ test("returns recoverable error when process crashes during active turn", async 
   await assert.doesNotReject(() => provider.processManager.healthcheck());
   await provider.close();
 });
-

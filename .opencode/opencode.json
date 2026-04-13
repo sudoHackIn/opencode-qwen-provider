@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "qwen-acp": {
+      "npm": "file:///Users/vladislav/projects/opencode-qwen-provider",
+      "models": {
+        "acp-mvp": {
+          "name": "Qwen ACP MVP",
+          "attachment": false,
+          "limit": { "context": 200000, "output": 8192 },
+          "capabilities": { "reasoning": false, "toolcall": false }
+        }
+      },
+      "options": {
+        "cliPath": "qwen",
+        "cliArgs": ["--acp"]
+      }
+    }
+  }
+}

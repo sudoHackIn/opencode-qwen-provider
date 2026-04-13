@@ -8,6 +8,18 @@ schema: spec-driven
 #     Tech stack: TypeScript, React, Node.js
 #     We use conventional commits
 #     Domain: e-commerce platform
+context: |
+  Project requires scenario-based validation tracking.
+  After implementing a change via /opsx:apply, always run regression checks:
+  - npm test
+  - npm run test:integration
+  - npm run smoke
+  - npm run test:integration:live
+  If live test fails because authentication is missing or expired, run:
+  - qwen auth
+  then rerun:
+  - npm run test:integration:live
+  Then update docs/spec-validation-matrix.md with PASS/PARTIAL/BLOCKED/NOT_EVALUATED statuses and evidence.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
@@ -18,3 +30,9 @@ schema: spec-driven
 #       - Always include a "Non-goals" section
 #     tasks:
 #       - Break tasks into chunks of max 2 hours
+rules:
+  tasks:
+    - Include an explicit "Validation and Regression" section in every change task list.
+    - Add checklist items for running automated tests and updating docs/spec-validation-matrix.md.
+  design:
+    - Include test strategy notes that reference docs/spec-validation-matrix.md scenarios.

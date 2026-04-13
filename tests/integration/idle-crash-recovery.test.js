@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQwenAcpMvpProvider } from "../../src/index.js";
+import { createQwenAcpMvpRuntime } from "../../src/runtime.js";
 
 test("recovers from idle process crash on next dispatch", async () => {
-  const provider = createQwenAcpMvpProvider({
+  const provider = createQwenAcpMvpRuntime({
     cliPath: "node",
     cliArgs: ["scripts/mock-qwen-acp.mjs"],
     requestTimeoutMs: 500,
@@ -29,4 +29,3 @@ test("recovers from idle process crash on next dispatch", async () => {
   const textParts = parts.filter((part) => part.type === "text-delta");
   assert.ok(textParts.length > 0);
 });
-

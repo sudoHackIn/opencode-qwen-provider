@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQwenAcpMvpProvider } from "../../src/index.js";
+import { createQwenAcpMvpRuntime } from "../../src/runtime.js";
 
 test("emits completion exactly once per turn", async () => {
-  const provider = createQwenAcpMvpProvider({
+  const provider = createQwenAcpMvpRuntime({
     cliPath: "node",
     cliArgs: ["scripts/mock-qwen-acp.mjs"]
   });
@@ -18,4 +18,3 @@ test("emits completion exactly once per turn", async () => {
   const completionParts = parts.filter((part) => part.type === "completion");
   assert.equal(completionParts.length, 1);
 });
-

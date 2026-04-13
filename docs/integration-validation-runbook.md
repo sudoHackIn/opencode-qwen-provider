@@ -99,3 +99,47 @@ node --input-type=module -e 'import { createQwenAcpMvpProvider } from "./src/ind
 Если ошибка `Authentication required`:
 - выполнить `qwen auth`;
 - повторить probe.
+
+## 9) Honest Check Through OpenCode CLI
+
+Этот блок проверяет именно подключение через `opencode plugin`, а не standalone запуск провайдера.
+
+### 9.1 Сборка локального пакета
+
+```bash
+npm_config_cache=/tmp/npm-cache npm pack
+```
+
+Ожидаемо:
+- появится tarball вида `opencode-qwen-provider-0.1.0.tgz`.
+
+### 9.2 Попытка установки в OpenCode
+
+```bash
+opencode plugin ./opencode-qwen-provider-0.1.0.tgz --force
+```
+
+Ожидаемо (текущий статус репозитория):
+- установка НЕ проходит с ошибкой:
+  - `No plugin targets found`
+  - `does not expose plugin entrypoints in package.json`
+  - ожидаются entrypoints: `exports["./tui"]` или `exports["./server"]` (или `main` для server-plugin).
+
+Это честный результат: текущий пакет пока тестируется как standalone provider runtime, но не оформлен как OpenCode plugin package entrypoint.
+
+### 9.3 Что нужно добавить для реального OpenCode подключения
+
+1. Добавить plugin entrypoint в `package.json` (`exports["./server"]` или `main` под server plugin).
+2. Реализовать server plugin adapter в формате, который ожидает OpenCode plugin host.
+3. Повторить:
+
+```bash
+opencode plugin ./opencode-qwen-provider-0.1.0.tgz --force
+opencode models
+opencode run -m <provider/model> "ping"
+```
+
+Ожидаемо после реализации entrypoint:
+- plugin устанавливается без ошибки;
+- в `opencode models` виден provider/model;
+- `opencode run` проходит через подключенный провайдер.

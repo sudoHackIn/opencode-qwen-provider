@@ -1,7 +1,7 @@
-import { createQwenAcpMvpProvider } from "../src/index.js";
+import { createQwenAcpMvpRuntime } from "../src/runtime.js";
 
 async function main() {
-  const provider = createQwenAcpMvpProvider({
+  const provider = createQwenAcpMvpRuntime({
     cliPath: "node",
     cliArgs: ["scripts/mock-qwen-acp.mjs"]
   });
