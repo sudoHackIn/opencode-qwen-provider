@@ -100,46 +100,37 @@ node --input-type=module -e 'import { createQwenAcpMvpProvider } from "./src/ind
 - выполнить `qwen auth`;
 - повторить probe.
 
-## 9) Honest Check Through OpenCode CLI
+## 9) Honest OpenCode Run Finalization Check
 
-Этот блок проверяет именно подключение через `opencode plugin`, а не standalone запуск провайдера.
+Каноничный сценарий для проверки finalization-контракта через реальный `opencode run`.
 
-### 9.1 Сборка локального пакета
+### 9.1 Запуск автоматизированного run-mode guard
 
 ```bash
-npm_config_cache=/tmp/npm-cache npm pack
+RUN_OPENCODE_RUN=1 node --test tests/integration/opencode-run-finalization.test.js
 ```
+
+Что делает тест:
+- поднимает isolated `opencode` workspace с локальным `opencode.json`;
+- запускает `opencode run --format json` через `build` agent;
+- включает fail-fast guard:
+  - hard timeout (20s);
+  - max JSON events (loop detection);
+- проверяет bounded step count и завершение процесса.
 
 Ожидаемо:
-- появится tarball вида `opencode-qwen-provider-0.1.0.tgz`.
+- exit code `0`;
+- нет `type: "error"` событий;
+- step count в допустимой границе (<=2).
 
-### 9.2 Попытка установки в OpenCode
+### 9.2 Если guard падает в локальной среде
 
-```bash
-opencode plugin ./opencode-qwen-provider-0.1.0.tgz --force
-```
+Типовые причины:
+- bootstrap/provider wiring issue (`Unable to create ACP session`);
+- локальные ограничения среды (`HOME`/`XDG_STATE_HOME`, sandbox policy);
+- сломанный completion contract (циклические steps/timeout).
 
-Ожидаемо (текущий статус репозитория):
-- установка НЕ проходит с ошибкой:
-  - `No plugin targets found`
-  - `does not expose plugin entrypoints in package.json`
-  - ожидаются entrypoints: `exports["./tui"]` или `exports["./server"]` (или `main` для server-plugin).
-
-Это честный результат: текущий пакет пока тестируется как standalone provider runtime, но не оформлен как OpenCode plugin package entrypoint.
-
-### 9.3 Что нужно добавить для реального OpenCode подключения
-
-1. Добавить plugin entrypoint в `package.json` (`exports["./server"]` или `main` под server plugin).
-2. Реализовать server plugin adapter в формате, который ожидает OpenCode plugin host.
-3. Повторить:
-
-```bash
-opencode plugin ./opencode-qwen-provider-0.1.0.tgz --force
-opencode models
-opencode run -m <provider/model> "ping"
-```
-
-Ожидаемо после реализации entrypoint:
-- plugin устанавливается без ошибки;
-- в `opencode models` виден provider/model;
-- `opencode run` проходит через подключенный провайдер.
+Действия:
+1. Снять raw JSON output теста и приложить к issue.
+2. Отразить статус в `docs/spec-validation-matrix.md` как `PARTIAL` или `BLOCKED` с evidence.
+3. После фикса повторить шаг 9.1 и обновить статус до `PASS`.

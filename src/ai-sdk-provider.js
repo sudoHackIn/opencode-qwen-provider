@@ -19,6 +19,38 @@ function extractUserText(prompt = []) {
   return "";
 }
 
+function flattenContent(content) {
+  if (typeof content === "string") return content.trim();
+  if (!Array.isArray(content)) return "";
+  return content
+    .map((part) => {
+      if (!part || typeof part !== "object") return "";
+      if (part.type === "text" && typeof part.text === "string") return part.text;
+      // Preserve non-text blocks so each next step sees full context.
+      try {
+        return JSON.stringify(part);
+      } catch {
+        return "";
+      }
+    })
+    .filter(Boolean)
+    .join("\n")
+    .trim();
+}
+
+function buildPromptTranscript(prompt = []) {
+  return prompt
+    .map((msg) => {
+      const role = String(msg?.role || "user").toUpperCase();
+      const text = flattenContent(msg?.content);
+      if (!text) return "";
+      return `${role}: ${text}`;
+    })
+    .filter(Boolean)
+    .join("\n\n")
+    .trim();
+}
+
 function estimateTokens(text) {
   if (!text) return 0;
   return Math.max(1, Math.ceil(text.length / 4));
@@ -57,8 +89,8 @@ function normalizeUsage(rawUsage, userText, outputText) {
     rawUsage?.completion_tokens ??
     fallbackOutput;
 
-  const input = Number.isFinite(inputTotal) ? inputTotal : fallbackInput;
-  const output = Number.isFinite(outputTotal) ? outputTotal : fallbackOutput;
+  const input = normalizeTokenTotal(inputTotal, fallbackInput);
+  const output = normalizeTokenTotal(outputTotal, fallbackOutput);
 
   return {
     inputTokens: { total: input },
@@ -67,10 +99,45 @@ function normalizeUsage(rawUsage, userText, outputText) {
   };
 }
 
+function normalizeTokenTotal(value, fallback) {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric) || numeric < 0) return fallback;
+  return Math.floor(numeric);
+}
+
 function mapStopReason(reason) {
   if (!reason) return "stop";
-  if (reason === "max_tokens" || reason === "length") return "length";
+  const normalized = String(reason).toLowerCase();
+  if (normalized === "max_tokens" || normalized === "length") return "length";
+  if (normalized === "tool_call" || normalized === "tool_calls") return "tool-calls";
+  if (normalized === "content_filter") return "content-filter";
+  if (normalized === "error") return "error";
   return "stop";
+}
+
+function toFlatUsage(usage) {
+  if (!usage || typeof usage !== "object") {
+    return { inputTokens: 0, outputTokens: 0, totalTokens: 0 };
+  }
+
+  const input = normalizeTokenTotal(
+    usage?.inputTokens?.total ?? usage?.inputTokens ?? usage?.promptTokens ?? usage?.prompt_tokens ?? 0,
+    0
+  );
+  const output = normalizeTokenTotal(
+    usage?.outputTokens?.total ??
+      usage?.outputTokens ??
+      usage?.completionTokens ??
+      usage?.completion_tokens ??
+      0,
+    0
+  );
+  const total = normalizeTokenTotal(usage?.totalTokens ?? input + output, input + output);
+  return {
+    inputTokens: input,
+    outputTokens: output,
+    totalTokens: total
+  };
 }
 
 function createRuntimeStore() {
@@ -100,10 +167,13 @@ class QwenAcpLanguageModel {
   specificationVersion = "v2";
   supportedUrls = {};
 
-  constructor(modelId, settings, runtimeStore) {
+  constructor(modelId, settings, runtimeStore, sharedDefaultChatId) {
     this.modelId = modelId;
     this.settings = settings;
     this.runtimeStore = runtimeStore;
+    this.defaultChatId = sharedDefaultChatId;
+    this.loopStateByChatId = new Map();
+    this.loopStateByPrompt = new Map();
   }
 
   get provider() {
@@ -113,10 +183,18 @@ class QwenAcpLanguageModel {
   async doGenerate(options) {
     const warnings = [];
     const userText = extractUserText(options.prompt);
+    const promptText = buildPromptTranscript(options.prompt) || userText;
     const runtime = await this.runtimeStore.getOrCreate(this.modelId, this.settings);
+    const chatId =
+      options?.providerOptions?.chatId ||
+      options?.providerOptions?.sessionId ||
+      options?.providerOptions?.sessionID ||
+      this.defaultChatId;
+    this.#assertNotLooping(chatId, userText);
+    this.#assertNotLoopingByPrompt(userText);
     const parts = await runtime.runTurn({
-      chatId: options?.providerOptions?.chatId || "opencode-session",
-      userText
+      chatId,
+      userText: promptText
     });
 
     const text = parts
@@ -130,8 +208,9 @@ class QwenAcpLanguageModel {
     return {
       content: [{ type: "text", text }],
       finishReason,
+      rawFinishReason: completion?.stopReason || "end_turn",
       usage,
-      request: { body: { text: userText } },
+      request: { body: { text: promptText } },
       response: {
         id: randomId(),
         timestamp: new Date(),
@@ -141,12 +220,64 @@ class QwenAcpLanguageModel {
     };
   }
 
+  #assertNotLooping(chatId, userText) {
+    const now = Date.now();
+    const maxAutoRepeats = this.settings.maxAutoRepeatsPerPrompt ?? 3;
+    const ttlMs = this.settings.loopGuardWindowMs ?? 60_000;
+    const normalizedText = String(userText || "").trim();
+    const state = this.loopStateByChatId.get(chatId);
+
+    if (!state || state.userText !== normalizedText || now - state.updatedAt > ttlMs) {
+      this.loopStateByChatId.set(chatId, {
+        userText: normalizedText,
+        repeats: 1,
+        updatedAt: now
+      });
+      return;
+    }
+
+    const repeats = state.repeats + 1;
+    this.loopStateByChatId.set(chatId, {
+      userText: normalizedText,
+      repeats,
+      updatedAt: now
+    });
+
+    if (repeats > maxAutoRepeats) {
+      throw new Error(
+        `Loop guard triggered: repeated prompt observed ${repeats} times for chat ${chatId}`
+      );
+    }
+  }
+
+  #assertNotLoopingByPrompt(userText) {
+    const now = Date.now();
+    const maxAutoRepeats = this.settings.maxAutoRepeatsPerPrompt ?? 3;
+    const ttlMs = this.settings.loopGuardWindowMs ?? 60_000;
+    const key = `${this.modelId}::${String(userText || "").trim()}`;
+    const state = this.loopStateByPrompt.get(key);
+
+    if (!state || now - state.updatedAt > ttlMs) {
+      this.loopStateByPrompt.set(key, { repeats: 1, updatedAt: now });
+      return;
+    }
+
+    const repeats = state.repeats + 1;
+    this.loopStateByPrompt.set(key, { repeats, updatedAt: now });
+    if (repeats > maxAutoRepeats) {
+      throw new Error(
+        `Loop guard triggered: prompt repeated ${repeats} times within ${ttlMs}ms`
+      );
+    }
+  }
+
   async doStream(options) {
     const warnings = [];
     const generated = await this.doGenerate(options);
     const textPart = generated.content.find((part) => part.type === "text");
     const text = textPart?.text || "";
     const textId = randomId();
+    const flatUsage = toFlatUsage(generated.usage);
 
     const stream = new ReadableStream({
       start(controller) {
@@ -158,8 +289,13 @@ class QwenAcpLanguageModel {
         controller.enqueue({ type: "text-end", id: textId });
         controller.enqueue({
           type: "finish",
-          finishReason: generated.finishReason,
-          usage: generated.usage
+          finishReason: {
+            unified: generated.finishReason,
+            raw: generated.rawFinishReason
+          },
+          usage: generated.usage,
+          totalUsage: flatUsage,
+          rawFinishReason: generated.rawFinishReason
         });
         controller.close();
       }
@@ -174,10 +310,11 @@ class QwenAcpLanguageModel {
 }
 
 export function createQwenAcp(settings = {}) {
-  const runtimeStore = createRuntimeStore();
+  const runtimeStore = settings.runtimeStore || createRuntimeStore();
+  const sharedDefaultChatId = randomId();
 
   const createModel = (modelId) =>
-    new QwenAcpLanguageModel(modelId, settings, runtimeStore);
+    new QwenAcpLanguageModel(modelId, settings, runtimeStore, sharedDefaultChatId);
 
   const provider = function provider(modelId) {
     return createModel(modelId);

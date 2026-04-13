@@ -1,0 +1,17 @@
+INFO  2026-04-13T14:24:44 +522ms service=default version=1.4.3 args=["run","--format","json","-m","qwen-acp/acp-mvp","--agent","build","--dir",".tmp-opencode-run","Reply with one word: pong"] opencode
+INFO  2026-04-13T14:24:44 +1ms service=default directory=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-run creating instance
+INFO  2026-04-13T14:24:44 +2ms service=project directory=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-run fromDirectory
+INFO  2026-04-13T14:24:44 +36ms service=db path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-home/.local/share/opencode/opencode.db opening database
+INFO  2026-04-13T14:24:44 +8ms service=db count=10 mode=bundled applying migrations
+INFO  2026-04-13T14:24:44 +6ms service=default directory=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-run bootstrapping
+INFO  2026-04-13T14:24:44 +4ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-home/.config/opencode/config.json loading
+INFO  2026-04-13T14:24:44 +2ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-home/.config/opencode/opencode.json loading
+INFO  2026-04-13T14:24:44 +0ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-home/.config/opencode/opencode.jsonc loading
+INFO  2026-04-13T14:24:44 +1ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-run/opencode.json loading
+ERROR 2026-04-13T14:24:44 +10ms service=default path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-run/opencode.json issues=[{"code":"unrecognized_keys","keys":[""],"path":[],"message":"Unrecognized key: \"\""}] name=ConfigInvalidError message=ConfigInvalidError stack=ConfigInvalidError: ConfigInvalidError
+    at <anonymous> (/$bunfs/root/src/index.js:304580:38)
+    at ~effect/Effect/successCont (/$bunfs/root/src/index.js:23382:32)
+    at runLoop (/$bunfs/root/src/index.js:23208:109)
+    at evaluate (/$bunfs/root/src/index.js:23178:32)
+    at <anonymous> (/$bunfs/root/src/index.js:23340:26)
+    at processTicksAndRejections (native:7:39) fatal

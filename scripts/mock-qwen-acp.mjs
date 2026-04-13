@@ -66,7 +66,7 @@ rl.on("line", (line) => {
         sessionId,
         update: {
           sessionUpdate: "agent_message_chunk",
-          content: { type: "text", text: "mock-reply" }
+          content: { type: "text", text: "pong" }
         }
       }
     });

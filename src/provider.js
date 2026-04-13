@@ -6,6 +6,16 @@ import { mapAcpEventToOpenCodePart } from "./event-mapper.js";
 import { RetriableError } from "./errors.js";
 import { SessionRegistry } from "./session-registry.js";
 
+function formatAcpError(error) {
+  if (!error) return "unknown ACP error";
+  const message = error?.message || "unknown ACP error";
+  const details = error?.data?.details;
+  if (typeof details === "string" && details.length > 0) {
+    return `${message}: ${details}`;
+  }
+  return message;
+}
+
 export class QwenAcpMvpProvider {
   constructor(options = {}) {
     this.config = createConfig(options);
@@ -76,7 +86,7 @@ export class QwenAcpMvpProvider {
         await this.processManager.restart();
       }
       if (error && error.retriable) throw error;
-      throw new RetriableError("ACP message failed", error);
+      throw new RetriableError(`ACP message failed (${formatAcpError(error)})`, error);
     }
   }
 
@@ -90,7 +100,7 @@ export class QwenAcpMvpProvider {
       return this.registry.set(chatId, sessionId);
     } catch (error) {
       await this.processManager.restart();
-      throw new RetriableError("Unable to create ACP session", error);
+      throw new RetriableError(`Unable to create ACP session (${formatAcpError(error)})`, error);
     }
   }
 }

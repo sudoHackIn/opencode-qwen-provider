@@ -1,0 +1,121 @@
+INFO  2026-04-13T14:46:25 +790ms service=default version=1.4.3 args=["run","--format","json","--agent","build","-m","qwen-acp/acp-mvp","--dir",".opencode","Reply with one word: pong"] opencode
+INFO  2026-04-13T14:46:25 +0ms service=db path=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/opencode.db opening database
+INFO  2026-04-13T14:46:25 +5ms service=db count=10 mode=bundled applying migrations
+INFO  2026-04-13T14:46:25 +6ms service=json-migration storage directory does not exist, skipping migration
+INFO  2026-04-13T14:46:25 +2ms service=default directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode creating instance
+INFO  2026-04-13T14:46:25 +10ms service=project directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode fromDirectory
+ERROR 2026-04-13T14:46:26 +38ms service=models.dev error=Unable to connect. Is the computer able to access the url? Failed to fetch models.dev
+INFO  2026-04-13T14:46:26 +56ms service=default directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode bootstrapping
+INFO  2026-04-13T14:46:26 +12ms service=config path=/Users/vladislav/.config/opencode/config.json loading
+INFO  2026-04-13T14:46:26 +1ms service=config path=/Users/vladislav/.config/opencode/opencode.json loading
+INFO  2026-04-13T14:46:26 +0ms service=config path=/Users/vladislav/.config/opencode/opencode.jsonc loading
+INFO  2026-04-13T14:46:26 +2ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.opencode/opencode.json loading
+INFO  2026-04-13T14:46:26 +35ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.opencode/opencode.json loading
+INFO  2026-04-13T14:46:26 +16ms service=config path=/Users/vladislav/projects/opencode-qwen-provider/.opencode/opencode.jsonc loading
+INFO  2026-04-13T14:46:26 +19ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +1ms service=plugin name=CopilotAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +0ms service=plugin name=gitlabAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +0ms service=plugin name=PoeAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +0ms service=plugin name=CloudflareWorkersAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +0ms service=plugin name=CloudflareAIGatewayAuthPlugin loading internal plugin
+INFO  2026-04-13T14:46:26 +0ms service=bus type=* subscribing
+INFO  2026-04-13T14:46:26 +3ms service=bus type=session.updated subscribing
+INFO  2026-04-13T14:46:26 +0ms service=bus type=message.updated subscribing
+INFO  2026-04-13T14:46:26 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-04-13T14:46:26 +0ms service=bus type=session.diff subscribing
+INFO  2026-04-13T14:46:26 +1ms service=format init
+INFO  2026-04-13T14:46:26 +0ms service=lsp serverIds=deno, typescript, vue, eslint, oxlint, biome, gopls, ruby-lsp, pyright, elixir-ls, zls, csharp, fsharp, sourcekit-lsp, rust, clangd, svelte, astro, jdtls, kotlin-ls, yaml-ls, lua-ls, php intelephense, prisma, dart, ocaml-lsp, bash, terraform, texlab, dockerfile, gleam, clojure-lsp, nixd, tinymist, haskell-language-server, julials enabled LSP servers
+INFO  2026-04-13T14:46:26 +1ms service=file init
+INFO  2026-04-13T14:46:26 +4ms service=file.watcher directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode init
+INFO  2026-04-13T14:46:26 +191ms service=file.watcher directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode platform=darwin backend=fs-events watcher backend
+INFO  2026-04-13T14:46:26 +16ms service=bus type=command.executed subscribing
+INFO  2026-04-13T14:46:26 +44ms service=npm dir=/Users/vladislav/projects/opencode-qwen-provider/.opencode checking dependencies
+ERROR 2026-04-13T14:46:26 +20ms service=file.watcher dir=/Users/vladislav/projects/opencode-qwen-provider/.git cause=Error: Error starting FSEvents stream
+    at FileWatcher.state (/$bunfs/root/src/index.js:83261:30)
+    at FileWatcher.state (definition) (/$bunfs/root/src/index.js:355712:65)
+    at FileWatcher.init (/$bunfs/root/src/index.js:23208:109)
+    at FileWatcher.init (definition) (/$bunfs/root/src/index.js:355774:32) failed to subscribe
+INFO  2026-04-13T14:46:26 +1ms service=npm dependencies in sync
+INFO  2026-04-13T14:46:26 +26ms service=skill count=0 init
+INFO  2026-04-13T14:46:26 +11ms service=server method=POST path=/session request
+INFO  2026-04-13T14:46:26 +0ms service=server status=started method=POST path=/session request
+INFO  2026-04-13T14:46:26 +30ms service=session id=ses_278b12043ffek1D8YnJhoyvhK9 slug=quick-rocket version=1.4.3 projectID=1f4dcbc63bdfd3ae46c4b30d2fadb2f05aa61d29 directory=/Users/vladislav/projects/opencode-qwen-provider/.opencode title=New session - 2026-04-13T14:46:26.492Z permission=[{"permission":"question","pattern":"*","action":"deny"},{"permission":"plan_enter","pattern":"*","action":"deny"},{"permission":"plan_exit","pattern":"*","action":"deny"}] time={"created":1776091586492,"updated":1776091586492} created
+INFO  2026-04-13T14:46:26 +4ms service=bus type=session.created publishing
+INFO  2026-04-13T14:46:26 +1ms service=bus type=session.updated publishing
+INFO  2026-04-13T14:46:26 +2ms service=server status=completed duration=37 method=POST path=/session request
+INFO  2026-04-13T14:46:26 +1ms service=server method=GET path=/config request
+INFO  2026-04-13T14:46:26 +0ms service=server status=started method=GET path=/config request
+INFO  2026-04-13T14:46:26 +2ms service=server status=completed duration=2 method=GET path=/config request
+INFO  2026-04-13T14:46:26 +3ms service=server method=GET path=/event request
+INFO  2026-04-13T14:46:26 +0ms service=server status=started method=GET path=/event request
+INFO  2026-04-13T14:46:26 +0ms service=server method=POST path=/session/ses_278b12043ffek1D8YnJhoyvhK9/message request
+INFO  2026-04-13T14:46:26 +0ms service=server status=started method=POST path=/session/ses_278b12043ffek1D8YnJhoyvhK9/message request
+INFO  2026-04-13T14:46:26 +3ms service=server event connected
+INFO  2026-04-13T14:46:26 +2ms service=bus type=* subscribing
+INFO  2026-04-13T14:46:26 +10ms service=server status=completed duration=15 method=GET path=/event request
+INFO  2026-04-13T14:46:26 +0ms service=server status=completed duration=15 method=POST path=/session/ses_278b12043ffek1D8YnJhoyvhK9/message request
+INFO  2026-04-13T14:46:26 +44ms service=bus type=message.updated publishing
+INFO  2026-04-13T14:46:26 +2ms service=provider status=started state
+INFO  2026-04-13T14:46:26 +2ms service=bus type=message.part.updated publishing
+INFO  2026-04-13T14:46:26 +14ms service=bus type=session.updated publishing
+INFO  2026-04-13T14:46:26 +64ms service=provider init
+INFO  2026-04-13T14:46:26 +9ms service=bus type=session.status publishing
+INFO  2026-04-13T14:46:26 +1ms service=session.prompt step=0 sessionID=ses_278b12043ffek1D8YnJhoyvhK9 loop
+INFO  2026-04-13T14:46:26 +25ms service=provider providerID=opencode found
+INFO  2026-04-13T14:46:26 +0ms service=provider providerID=qwen-acp found
+INFO  2026-04-13T14:46:26 +0ms service=provider status=completed duration=115 state
+INFO  2026-04-13T14:46:26 +1ms service=bus type=message.updated publishing
+INFO  2026-04-13T14:46:26 +3ms service=llm providerID=qwen-acp modelID=acp-mvp sessionID=ses_278b12043ffek1D8YnJhoyvhK9 small=true agent=title mode=primary stream
+INFO  2026-04-13T14:46:26 +0ms service=provider status=started providerID=qwen-acp getSDK
+INFO  2026-04-13T14:46:26 +0ms service=provider pkg=file:///Users/vladislav/projects/opencode-qwen-provider loading local provider
+INFO  2026-04-13T14:46:26 +12ms service=provider status=completed duration=12 providerID=qwen-acp getSDK
+INFO  2026-04-13T14:46:26 +8ms service=vcs branch=main default_branch=main initialized
+INFO  2026-04-13T14:46:26 +0ms service=bus type=file.watcher.updated subscribing
+INFO  2026-04-13T14:46:26 +137ms service=snapshot initialized
+INFO  2026-04-13T14:46:26 +142ms service=snapshot hash=2c85b612bc60205814fb1ec38805bc42d78a51df cwd=/Users/vladislav/projects/opencode-qwen-provider/.opencode git=/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/snapshot/1f4dcbc63bdfd3ae46c4b30d2fadb2f05aa61d29/620592b44c7946ab68369756fcd4432c0c0d91f9 tracking
+INFO  2026-04-13T14:46:26 +3ms service=session.prompt status=started resolveTools
+INFO  2026-04-13T14:46:26 +6ms service=bash-tool shell=/bin/zsh bash tool using shell
+INFO  2026-04-13T14:46:26 +1ms service=tool.registry status=started invalid
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started question
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started bash
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started read
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started glob
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started grep
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started edit
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started write
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started task
+INFO  2026-04-13T14:46:26 +1ms service=tool.registry status=started webfetch
+INFO  2026-04-13T14:46:26 +1ms service=tool.registry status=completed duration=1 webfetch
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started todowrite
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=started skill
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-04-13T14:46:26 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/tool-output/*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"plan_enter","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/tool-output/*","action":"allow"}] evaluate
+INFO  2026-04-13T14:46:26 +1ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/tool-output/*","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"plan_enter","action":"deny","pattern":"*"},{"permission":"plan_exit","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"ask"},{"permission":"read","pattern":"*.env.*","action":"ask"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"plan_enter","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/Users/vladislav/projects/opencode-qwen-provider/.tmp-opencode-data/opencode/tool-output/*","action":"allow"}] evaluate
+INFO  2026-04-13T14:46:26 +0ms service=tool.registry status=completed duration=3 task
+INFO  2026-04-13T14:46:27 +4ms service=session.prompt status=completed duration=14 resolveTools
+INFO  2026-04-13T14:46:27 +3ms service=bus type=session.updated publishing
+INFO  2026-04-13T14:46:27 +6ms service=storage index=0 running migration
+INFO  2026-04-13T14:46:27 +23ms service=storage index=1 running migration
+INFO  2026-04-13T14:46:27 +1ms service=session.processor process
+INFO  2026-04-13T14:46:27 +1ms service=llm providerID=qwen-acp modelID=acp-mvp sessionID=ses_278b12043ffek1D8YnJhoyvhK9 small=false agent=build mode=primary stream
+INFO  2026-04-13T14:46:27 +6ms service=bus type=session.status publishing
+INFO  2026-04-13T14:46:27 +3ms service=bus type=session.diff publishing
+INFO  2026-04-13T14:46:27 +1ms service=bus type=message.updated publishing
+ERROR 2026-04-13T14:46:32 +5589ms service=llm providerID=qwen-acp modelID=acp-mvp sessionID=ses_278b12043ffek1D8YnJhoyvhK9 small=false agent=build mode=primary error={"error":{"name":"RetriableError","cause":{"code":-32603,"message":"Internal error","data":{"details":"Connection error."}},"retriable":true}} stream error
+ERROR 2026-04-13T14:46:32 +153ms service=llm providerID=qwen-acp modelID=acp-mvp sessionID=ses_278b12043ffek1D8YnJhoyvhK9 small=false agent=build mode=primary error={"error":{"name":"RetriableError","cause":{"code":-32603,"message":"Internal error","data":{"details":"Connection error."}},"retriable":true}} stream error
+ERROR 2026-04-13T14:46:32 +5ms service=session.processor error=ACP message failed stack=RetriableError: ACP message failed
+    at #runTurnAttempt (/Users/vladislav/projects/opencode-qwen-provider/src/provider.js:79:17)
+    at processTicksAndRejections (native:7:39) process
+INFO  2026-04-13T14:46:32 +0ms service=bus type=session.error publishing
+INFO  2026-04-13T14:46:32 +0ms service=bus type=session.status publishing
+INFO  2026-04-13T14:46:32 +0ms service=bus type=session.idle publishing
+INFO  2026-04-13T14:46:32 +97ms service=bus type=message.updated publishing
