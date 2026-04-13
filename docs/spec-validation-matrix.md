@@ -16,7 +16,7 @@ Source spec:
 - `/Users/vladislav/projects/opencode-qwen-provider/openspec/changes/mvp-opencode-qwencode-no-consent/specs/qwen-acp-mvp-bridge/spec.md`
 
 Last updated:
-- 2026-04-13
+- 2026-04-14
 
 | Requirement | Scenario | Status | Evidence | Notes |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Last updated:
 
 | Requirement | Scenario | Status | Evidence | Notes |
 |---|---|---|---|---|
-| Run mode SHALL terminate after completed provider response | Single-turn terminal response | PARTIAL | `tests/integration/opencode-run-finalization.test.js`; `npm test` (`SKIP` by default) | Сценарий добавлен с bounded checks, но в текущей локальной среде `RUN_OPENCODE_RUN=1` дает bootstrap-ошибку `Unable to create ACP session` |
+| Run mode SHALL terminate after completed provider response | Single-turn terminal response | PASS | `RUN_OPENCODE_RUN=1 node --test tests/integration/opencode-run-finalization.test.js`; `npm test` (`SKIP` by default) | Подтверждено завершение single-turn без бесконечного цикла после фикса `finishReason` контракта (`unified/raw`) |
 | Adapter SHALL provide normalized completion metadata | Completion metadata emitted | PASS | `tests/ai-sdk-provider.test.js`; `npm test` | Проверены unknown stop reason, missing usage, string usage totals и empty text completion |
 | Regression checks SHALL detect run-loop regressions | Loop detection guard | PASS | `tests/integration/opencode-run-finalization.test.js` | Добавлены timeout + max-events fail-fast guards, чтобы исключить hanging regression |
 | Validation matrix SHALL track finalization scenario status | Scenario status recorded | PASS | `docs/spec-validation-matrix.md`; `docs/opencode-run-finalization-audit.md` | Статусы и evidence зафиксированы в матрице |
