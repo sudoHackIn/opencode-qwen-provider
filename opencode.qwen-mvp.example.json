@@ -1,0 +1,18 @@
+{
+  "provider": {
+    "qwenAcpMvp": {
+      "module": "opencode-qwen-provider",
+      "options": {
+        "cliPath": "qwen",
+        "cliArgs": ["--acp"],
+        "requestTimeoutMs": 30000,
+        "healthcheckTimeoutMs": 5000,
+        "maxRestartAttempts": 2,
+        "restartBackoffMs": 250,
+        "noConsentMode": true,
+        "unsupportedEventPolicy": "warn"
+      }
+    }
+  }
+}
+

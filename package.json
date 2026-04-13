@@ -1,0 +1,13 @@
+{
+  "name": "opencode-qwen-provider",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP OpenCode <-> Qwen ACP adapter without consent gating",
+  "scripts": {
+    "test": "node --test",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:integration:live": "RUN_LIVE_QWEN=1 node --test tests/integration/live-qwen-auth.test.js",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}
